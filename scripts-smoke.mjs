@@ -1,0 +1,16 @@
+import { chromium } from "playwright";
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1280, height: 1000 } });
+const errs = [];
+p.on("pageerror", (e) => errs.push(String(e)));
+p.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
+await p.goto("http://127.0.0.1:8787/", { waitUntil: "networkidle" });
+await p.fill("#city", "Hyderabad");
+await p.click("#go");
+await p.waitForSelector("#result:not([hidden])", { timeout: 40000 });
+await p.waitForTimeout(700);
+await p.screenshot({ path: "/downloads/cb-1.png", fullPage: true });
+console.log("errors:", JSON.stringify(errs));
+console.log("summary:", await p.textContent("#trace-summary"));
+console.log("temp:", await p.textContent("#temp"), "| range:", await p.textContent("#range"), "| fx:", await p.textContent("#fx"), "| alerts:", await p.textContent("#alert-count"));
+await b.close();

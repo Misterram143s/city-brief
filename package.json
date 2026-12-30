@@ -1,0 +1,19 @@
+{
+  "name": "city-brief",
+  "version": "1.0.0",
+  "description": "Type a city, get one brief chained from five live APIs via Produck's MCP router",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

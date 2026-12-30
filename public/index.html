@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>City Brief - one search, five live APIs</title>
+    <meta
+      name="description"
+      content="Type a city and get weather, rain window, official alerts, the local currency rate and a one-line summary, chained live through Produck's MCP router."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1720'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%23ffd166'/%3E%3Cpath d='M6 24h20' stroke='%23ffd166' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          <h1>City Brief</h1>
+          <p>One query. Five live APIs, chained by Produck.</p>
+        </div>
+      </div>
+      <a class="ghost" href="https://github.com/Misterram143s/city-brief" target="_blank" rel="noreferrer">Source</a>
+    </header>
+
+    <main>
+      <section class="ask">
+        <form id="form" autocomplete="off">
+          <label class="sr-only" for="city">City</label>
+          <input id="city" name="city" placeholder="Type a city - Hyderabad, Lisbon, Osaka..." maxlength="80" />
+          <button id="go" type="submit">Brief me</button>
+        </form>
+        <div class="chips" id="chips">
+          <button type="button" data-city="Hyderabad">Hyderabad</button>
+          <button type="button" data-city="New York">New York</button>
+          <button type="button" data-city="London">London</button>
+          <button type="button" data-city="Tokyo">Tokyo</button>
+          <button type="button" data-city="Nairobi">Nairobi</button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <section id="result" class="result" hidden>
+        <div class="place">
+          <h2 id="place-name"></h2>
+          <p id="place-meta" class="muted"></p>
+        </div>
+
+        <div class="grid">
+          <article class="card now">
+            <h3>Right now</h3>
+            <p class="big"><span id="temp">-</span><span class="unit">°C</span></p>
+            <p class="muted" id="feels"></p>
+            <p class="muted" id="wind"></p>
+          </article>
+
+          <article class="card">
+            <h3>Today</h3>
+            <p class="big small" id="range">-</p>
+            <p class="muted" id="rain"></p>
+            <p class="muted" id="rain-window"></p>
+          </article>
+
+          <article class="card">
+            <h3>Official alerts</h3>
+            <p class="big small" id="alert-count">-</p>
+            <p class="muted" id="alert-detail"></p>
+          </article>
+
+          <article class="card">
+            <h3>Money</h3>
+            <p class="big small" id="fx">-</p>
+            <p class="muted" id="fx-detail"></p>
+          </article>
+        </div>
+
+        <article class="card about">
+          <h3>What this place is</h3>
+          <p id="about"></p>
+        </article>
+
+        <article class="card trace-card">
+          <div class="trace-head">
+            <h3>The route it took</h3>
+            <span class="pill" id="trace-summary"></span>
+          </div>
+          <ol id="trace" class="trace"></ol>
+          <p class="muted small">
+            Every row above is a real call: produck.search found the route, produck.call ran it. Skips are
+            shown, not hidden.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Weather and geocoding by Open-Meteo, alerts by the US National Weather Service, reference by Wikipedia, rates by Frankfurter.</span>
+      <span>Built for Quackathon 2026.</span>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
